@@ -8,7 +8,7 @@ import { profilesRouter } from './routes/profiles.js';
 import { pathsRouter } from './routes/paths.js';
 import { skillsRouter } from './routes/skills.js';
 
-const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
 
 export function createApp(): express.Express {
   const app = express();
@@ -33,7 +33,11 @@ export function createApp(): express.Express {
   // Serve the built React SPA in production.
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist));
-    app.get('*', (_req, res) => {
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/')) {
+        next();
+        return;
+      }
       res.sendFile(path.join(clientDist, 'index.html'));
     });
   }
