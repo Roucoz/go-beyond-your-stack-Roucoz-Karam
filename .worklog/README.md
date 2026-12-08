@@ -6,13 +6,13 @@ Keep it short: a few lines per field is enough. Don't put your name or other per
 
 ## About your build
 
-| | |
-|---|---|
-| Stack you built in | Node.js + TypeScript (Express 5 API + React/Vite SPA) |
-| Interface | Web UI (React SPA) served by the API |
-| Coding agent(s) and model(s) | Copilot SDK in VS Code |
+|                               |                                                         |
+| ----------------------------- | ------------------------------------------------------- |
+| Stack you built in            | Node.js + TypeScript (Express 5 API + React/Vite SPA)   |
+| Interface                     | Web UI (React SPA) served by the API                    |
+| Coding agent(s) and model(s)  | Copilot SDK in VS Code                                  |
 | LLM used in the agent feature | OpenAI-compatible chat completions (configurable model) |
-| Extensions built, if any | Progress carry-over when a path is regenerated |
+| Extensions built, if any      | Progress carry-over when a path is regenerated          |
 
 ## Decisions
 

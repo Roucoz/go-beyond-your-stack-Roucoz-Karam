@@ -64,7 +64,9 @@ function assembleLlmResult(
 
   const missingNotCovered = gap.missing.filter((name) => !bySkill.has(name));
   if (missingNotCovered.length > 0) {
-    warnings.push(`LLM omitted ${missingNotCovered.length} candidate skill(s); they were kept in the path.`);
+    warnings.push(
+      `LLM omitted ${missingNotCovered.length} candidate skill(s); they were kept in the path.`,
+    );
   }
 
   return {

@@ -16,7 +16,9 @@ Rules:
 function relationLines(graph: SkillGraph, skillNames: string[]): string[] {
   return skillNames.map((name) => {
     const parent = graph.parent(name);
-    return parent ? `- ${name} (requires ${parent.name})` : `- ${name} (no prerequisite in the graph)`;
+    return parent
+      ? `- ${name} (requires ${parent.name})`
+      : `- ${name} (no prerequisite in the graph)`;
   });
 }
 

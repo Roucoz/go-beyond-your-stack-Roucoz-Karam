@@ -88,8 +88,7 @@ export async function completeChat(
       lastError = error;
       const retryable =
         error instanceof LlmUnavailableError ||
-        (error instanceof Error &&
-          (error.name === 'TimeoutError' || error.name === 'AbortError'));
+        (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError'));
       if (!retryable || attempt === maxRetries) throw error;
       await sleep(500 * 2 ** attempt);
     }

@@ -173,9 +173,9 @@ export function getPath(pathId: number): LearningPath | undefined {
 }
 
 export function listPaths(profileId: number): LearningPath[] {
-  const rows = db.prepare('SELECT * FROM paths WHERE profile_id = ? ORDER BY id DESC').all(
-    profileId,
-  ) as PathRow[];
+  const rows = db
+    .prepare('SELECT * FROM paths WHERE profile_id = ? ORDER BY id DESC')
+    .all(profileId) as PathRow[];
   return rows.map((row) => toPath(row, stepsForPath(row.id)));
 }
 

@@ -29,10 +29,10 @@ const gap = computeGaps(
 );
 
 function completionResponse(content: string): Response {
-  return new Response(
-    JSON.stringify({ choices: [{ message: { content } }] }),
-    { status: 200, headers: { 'Content-Type': 'application/json' } },
-  );
+  return new Response(JSON.stringify({ choices: [{ message: { content } }] }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
 }
 
 beforeEach(() => {
@@ -122,14 +122,19 @@ describe('generatePath fallback', () => {
 describe('parseLlmJson', () => {
   it('accepts fenced JSON and rejects malformed payloads', () => {
     expect(
-      parseLlmJson('```json\n{"steps":[{"skill":"Python","title":"t","description":"d","hours":1,"reason":"r"}],"skipped":[],"notes":[]}\n```')
-        .steps[0]!.skill,
+      parseLlmJson(
+        '```json\n{"steps":[{"skill":"Python","title":"t","description":"d","hours":1,"reason":"r"}],"skipped":[],"notes":[]}\n```',
+      ).steps[0]!.skill,
     ).toBe('Python');
 
     expect(() => parseLlmJson('{"steps":[]}')).toThrow();
     expect(() =>
       parseLlmJson(
-        JSON.stringify({ steps: [{ skill: 'Python', title: 't', description: 'd' }], skipped: [], notes: [] }),
+        JSON.stringify({
+          steps: [{ skill: 'Python', title: 't', description: 'd' }],
+          skipped: [],
+          notes: [],
+        }),
       ),
     ).toThrow();
   });
