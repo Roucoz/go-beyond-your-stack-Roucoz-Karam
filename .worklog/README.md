@@ -25,7 +25,7 @@ Keep it short: a few lines per field is enough. Don't put your name or other per
 - **Choice:** one Express 5 API plus a Vite/React SPA, with the built SPA served statically by the API on one port in production.
 - **Why:** the brief asks for an API plus a UI and all five capabilities are easiest to show on screen with a real UI. Serving the built SPA from Express keeps local setup to one command for the demo.
 - **Agent's role:** I steered the agent toward Express (not Fastify) and Vite (not CRA) as the most recognisable Node/React conventions.
-- **Commits:** `TBD`
+- **Commits:** `17b6cf4`, `50d896f`
 - **Looking back:** same choice. A monorepo with npm workspaces would be a mild improvement, but two packages are simpler to explain.
 
 ### D2. Skill graph as an ancestor forest; gap = ancestor closure minus current skills
@@ -37,7 +37,7 @@ Keep it short: a few lines per field is enough. Don't put your name or other per
 - **Choice:** the required set is the target skills plus their transitive ancestors; missing = required minus current skills. Sequencing is a stable topological sort (ancestors first).
 - **Why:** it makes the gap analysis derive directly from the provided graph, which the brief asks for, and it stays deterministic so the fallback path works with no LLM.
 - **Agent's role:** the agent implemented the ancestor closure and the topological sort; I added tests for ordering and unknown-skill handling.
-- **Commits:** `TBD`
+- **Commits:** `17b6cf4`
 - **Looking back:** same choice. I'd expose the closure in the UI so users see exactly why an ancestor was added.
 
 ### D3. Agent feature with timeout, retries, schema validation and a graph fallback
@@ -49,7 +49,7 @@ Keep it short: a few lines per field is enough. Don't put your name or other per
 - **Choice:** a `completeChat` client with a timeout (`AbortSignal.timeout`), retries with backoff for transient failures (network, timeout, 429, 5xx), zod validation of the returned JSON, and a deterministic graph-built path as the fallback. LLM steps are re-ordered to respect graph prerequisites and unknown skills are dropped.
 - **Why:** each layer makes the feature degrade gracefully instead of failing, and the fallback keeps the five core capabilities usable without any API key.
 - **Agent's role:** the agent wrote the client and the zod schema; I corrected the retry semantics (no retry on 4xx except 429) and required the fallback to note why it triggered.
-- **Commits:** `TBD`
+- **Commits:** `17b6cf4`
 - **Looking back:** same choice. I'd add a tiny in-process response cache keyed by goal to save tokens across repeated demos.
 
 ### D4. Progress persists per step and carries over when a path is regenerated
@@ -61,7 +61,7 @@ Keep it short: a few lines per field is enough. Don't put your name or other per
 - **Choice:** steps are stored per path with a status; when a new path is generated for a profile, steps whose skill was done in an earlier path start as done.
 - **Why:** it directly answers "what happens if the path changes" and avoids punishing the user for regenerating.
 - **Agent's role:** the agent implemented the carry-over query and the transaction that inserts steps.
-- **Commits:** `TBD`
+- **Commits:** `17b6cf4`
 - **Looking back:** same choice. I'd also carry over `in_progress` status and surface the migration in the UI.
 
 ## Anything else
