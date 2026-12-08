@@ -4,6 +4,10 @@ A small web service where a developer says "here's what I know, here's where I w
 
 Built in **Node.js + TypeScript**: an Express 5 API, a Vite + React SPA, SQLite persistence via `better-sqlite3`, and an LLM agent (OpenAI-compatible chat completions) with a deterministic skill-graph fallback.
 
+## Demo
+
+Screen recording (3 minutes, all five core capabilities plus the agent failure fallback): https://www.loom.com/share/94066acb6c7b436697c3cf28af10153a
+
 ## The five core capabilities
 
 1. **Skill profile** — store skills (with self-assessed level), years of experience, and a goal (a role, a project, or a stack).
